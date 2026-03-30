@@ -1,0 +1,49 @@
+# Cursor rules for this prototype
+
+You are helping build a prototype web app. Here is the full tech stack:
+
+- **Framework**: Next.js 14+ with App Router (use page.tsx, layout.tsx conventions)
+- **Language**: TypeScript (always use types, never use `any`)
+- **Styling**: Tailwind CSS (use utility classes only, no custom CSS unless necessary)
+- **UI components**: shadcn/ui — always prefer these over custom HTML. Import from "@/components/ui/..."
+- **Database**: Supabase — import the client from "@/lib/supabase"
+
+## How to work in this project
+
+- Keep components small and focused on one thing
+- Put pages in `app/`, reusable components in `components/`, helper functions in `lib/`
+- Use `async/await` for all Supabase queries
+- Always handle loading and error states in the UI
+- Use shadcn/ui components wherever possible (Button, Card, Input, Form, etc.)
+
+## Example Supabase query
+
+```typescript
+import { supabase } from "@/lib/supabase"
+
+const { data, error } = await supabase
+  .from('your_table')
+  .select('*')
+
+if (error) console.error(error)
+```
+
+## shadcn/ui component example
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+
+export default function Example() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Hello</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Button>Click me</Button>
+      </CardContent>
+    </Card>
+  )
+}
+```
